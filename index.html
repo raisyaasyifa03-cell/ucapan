@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>31 Desember untuk dia 🎂✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #050505;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #eef2ee;
+    }
+    body.bouquet-open {
+      height: 100%;
+      overflow: hidden;
+    }
+    .font-mono-hud {
+      font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+    .serif-title {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Latar tenang & kalem dengan glow lembut */
+    .calm-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(127, 154, 131, 0.25), transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(217, 167, 160, 0.22), transparent 52%),
+        radial-gradient(circle at 50% 50%, rgba(112, 138, 178, 0.10), transparent 65%),
+        linear-gradient(160deg, #090e0d 0%, #101817 52%, #181519 100%);
+      transition: opacity 0.9s ease;
+      z-index: 1;
+    }
+    .calm-bg.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      position: relative;
+      background: rgba(18, 25, 24, 0.76);
+      border: 1px solid rgba(226, 236, 228, 0.22);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-btn {
+      background: rgba(15, 22, 34, 0.72);
+      border: 1px solid rgba(175, 198, 232, 0.30);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.22s ease;
+    }
+    .glass-btn:hover {
+      background: rgba(28, 42, 66, 0.9);
+      border-color: rgba(226, 236, 255, 0.55);
+      color: #f8faff;
+      transform: translateY(-1px);
+    }
+    .glass-btn:active { transform: scale(0.96); }
+
+    .screen {
+      display: none;
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 20px 44px;
+      z-index: 10;
+      opacity: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transition: opacity 0.7s ease;
+    }
+    .screen.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    input[type="date"] {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(182, 208, 187, 0.42);
+      color: #f4f7f4;
+      color-scheme: dark;
+      transition: all 0.25s ease;
+    }
+    input[type="date"]:focus {
+      outline: none;
+      border-color: rgba(217, 167, 160, 0.75);
+      box-shadow: 0 0 0 4px rgba(127, 154, 131, 0.18);
+    }
+
+    /* Kotak kado */
+    .gift-box {
+      position: relative;
+      width: 116px;
+      height: 94px;
+      margin: 14px auto 6px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      animation: gentleBounce 2.8s ease-in-out infinite;
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .gift-box:hover { transform: scale(1.06); }
+    .gift-lid {
+      position: absolute;
+      top: 0;
+      left: -6px;
+      width: 128px;
+      height: 27px;
+      background: linear-gradient(90deg, #d4a39d, #e3b9b2);
+      border-radius: 8px;
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+    .gift-lid::before, .gift-body::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 100%;
+      background: #e2c99b;
+    }
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 116px;
+      height: 70px;
+      background: linear-gradient(180deg, #c2938e, #ad807b);
+      border-radius: 0 0 11px 11px;
+      z-index: 2;
+    }
+    .gift-bow {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      z-index: 4;
+      transition: all 0.7s ease;
+    }
+    .gift-box.opened { animation: none; }
+    .gift-box.opened .gift-lid {
+      transform: translateY(-40px) rotate(-17deg);
+      opacity: 0.25;
+    }
+    .gift-box.opened .gift-bow {
+      transform: translate(-50%, -50px) scale(0.5);
+      opacity: 0;
+    }
+
+    /* Buket 3D Layer */
+    #bouquetLayer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      touch-action: none;
+    }
+    #bouquetLayer.active {
+      display: block;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="calm-bg" id="calmBg"></div>
+
+  <!-- Audio MP3 pilihanmu (taruh file lagu.mp3 di folder yang sama dengan index.html) -->
+  <audio id="customAudio" loop preload="auto"></audio>
+
+  <!-- Tombol Musik (Tetap Nyala Across Semua Halaman) -->
+  <button id="musicBtn" onclick="toggleMusic()" class="glass-btn fixed top-4 left-4 sm:top-6 sm:left-6 z-30 px-3.5 py-1.5 rounded-full text-xs text-slate-200 cursor-pointer flex items-center gap-1.5">
+    <span id="musicIcon">🎵</span>
+    <span id="musicLabel">Putar Lagu</span>
+  </button>
+
+  <!-- HALAMAN 1: Pilih Tanggal -->
+  <section id="page1" class="screen active">
+    <div class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-9 text-center">
+      <p class="text-[11px] tracking-[0.22em] uppercase text-emerald-200/80 mb-2">Haiiii syangg... hihi 🥰🌷</p>
+      <h1 class="serif-title text-4xl font-semibold text-stone-100 mb-2">Tanggal apa ya hari ini? 🗓️💭</h1>
+      <p class="text-sm text-stone-300/85 leading-relaxed mb-6">
+        pilih tanggalnya yang bener yaa!! 👀🫶
+      </p>
+
+      <input type="date" id="datePicker" onchange="checkDate()" class="w-full max-w-[250px] px-4 py-3 rounded-2xl text-sm text-center" />
+
+      <div id="dateFeedback" class="min-h-[44px] mt-4 text-sm text-emerald-200/95 leading-relaxed">
+        Klik kolom tanggal di atas ✨
+      </div>
+
+      <button id="toPage2Btn" onclick="goToPage2()" class="hidden mt-2 px-6 py-2.5 rounded-full bg-emerald-700/85 hover:bg-emerald-600 text-stone-100 text-sm font-medium transition cursor-pointer shadow-lg shadow-emerald-950/50">
+        Lanjut 💌
+      </button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2: Halo Reyhan, Doa, Harapan & Kotak Kado -->
+  <section id="page2" class="screen">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-7 sm:p-9 text-center">
+      <h1 class="serif-title text-4xl font-semibold text-stone-100 mb-2">Haaaii, hanhann</h1>
+      <p class="text-sm text-stone-300/85 mb-5">Selamat ulang tahuun!! 🎂🥳 gimana harinyaa?? ☕🌤️</p>
+
+      <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-5 text-left text-sm text-stone-200/95 leading-relaxed space-y-3 mb-6">
+        <p>
+          pon kepikiran mau ngucapinn, tapi malaslah kalo lewat WAA doang hehe 💬😅
+        </p>
+        <p>
+          Semoga kamu sehat teruss yaa , bahagiaa teruss 😊☀️, semoga rezekinyaa bertambah teruuss 📈, semejak dekat lagii, ponn tauu kmuu orangnya pekerja kerass bangett 💼🔥, peduli sama orang lain, baikk bangettt dehhh , semoga kedepannya lebih baik lagii
+        </p>
+        <p>
+          wkwk ituu satu lagii, pikiran itunya dikurangin yaa 🧠💤, wowokwok 😂, semoga kmunya dikelilingi sama orang baikkk !! 🫂 semoga doa serta harapan yang disimpan bisa terwujud satu per satu. 🙏
+        </p>
+      </div>
+
+      <p id="giftHint" class="text-xs text-stone-300/85 mb-2">ada kadolohh di bawah 🎁✨ ↓</p>
+      <div class="gift-box" id="giftBox" onclick="openGiftAndRevealBouquet()">
+        <div class="gift-bow">🎀</div>
+        <div class="gift-lid"></div>
+        <div class="gift-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3: Buket ASCII 3D Menyatu dari Bawah -->
+  <section id="bouquetLayer">
+    <canvas id="sceneCanvas"></canvas>
+
+    <!-- Pesan Buket Virtual di Atas -->
+    <div class="fixed top-16 sm:top-6 left-1/2 -translate-x-1/2 z-20 pointer-events-none w-[92%] max-w-xl text-center">
+      <div class="inline-block px-4 py-2 rounded-2xl bg-black/50 border border-white/15 backdrop-blur-md">
+        <p class="serif-title italic text-lg sm:text-2xl text-stone-100 leading-snug">
+          “ini buket digital hehe 💐, satu-satunya yang kek gini di duniaaa loo🌍😂, cobaa putarr 🌀”
+        </p>
+      </div>
+    </div>
+
+    <!-- Kontrol Buket 3D -->
+    <div class="fixed top-4 right-4 sm:top-6 sm:right-6 z-20 flex items-center gap-2 flex-wrap justify-end">
+      <button onclick="backToPage2()" class="glass-btn font-mono-hud px-3 py-1.5 rounded-full text-[11px] sm:text-xs text-slate-300 cursor-pointer">
+        💌 Ucapan
+      </button>
+      <button id="replayBtn" class="glass-btn font-mono-hud px-3 py-1.5 rounded-full text-[11px] sm:text-xs text-slate-300 cursor-pointer">
+        🔄 Replay
+      </button>
+      <button id="themeBtn" class="glass-btn font-mono-hud px-3 py-1.5 rounded-full text-[11px] sm:text-xs text-slate-300 cursor-pointer flex items-center gap-1.5">
+        <span id="themeDot" class="w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.9)]"></span>
+        <span id="themeLabel">Navy / Bronze</span>
+      </button>
+      <button id="pauseBtn" class="glass-btn font-mono-hud px-3 py-1.5 rounded-full text-[11px] sm:text-xs text-slate-300 cursor-pointer">
+        ⏸ Pause
+      </button>
+    </div>
+
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-10 pointer-events-none text-right">
+      <p class="font-mono-hud text-[10px] sm:text-[11px] tracking-widest uppercase text-slate-400/80">
+        👆 Drag to Rotate &bull; 🔍 Scroll / Pinch to Zoom
+      </p>
+    </div>
+
+    <div id="hud" class="font-mono-hud fixed bottom-4 left-4 sm:bottom-7 sm:left-7 z-10 pointer-events-none leading-relaxed">
+      <div id="hudTitle" class="text-sm sm:text-base font-semibold tracking-wider text-slate-200/90">
+        🌷 reyhan.3112
+      </div>
+      <div id="hudStats" class="text-[11px] sm:text-xs text-slate-400/80 tracking-wide mt-0.5">
+        tulips 12 &nbsp;&nbsp; bloom 84%
+      </div>
+      <div id="hudChars" class="text-[11px] sm:text-xs text-slate-500/80 tracking-wide">
+        letters 0
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // === MUSIK: Pakai lagu.mp3 pilihanmu, otomatis fallback ke ambient lembut jika belum ada ===
+    const CUSTOM_SONG_SRC = 'lagu.mp3';
+    const customAudio = document.getElementById('customAudio');
+    customAudio.src = CUSTOM_SONG_SRC;
+
+    let audioCtx = null, isPlaying = false, usingCustomSong = false, musicTimer = null, chordIndex = 0;
+    const chords = [
+      [261.63, 329.63, 392.00, 493.88],
+      [220.00, 261.63, 329.63, 392.00],
+      [174.61, 220.00, 261.63, 329.63],
+      [196.00, 246.94, 293.66, 329.63]
+    ];
+
+    function playSoftChord() {
+      if (!audioCtx || usingCustomSong) return;
+      const now = audioCtx.currentTime;
+      const notes = chords[chordIndex++ % chords.length];
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.14);
+        gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.04, now + i * 0.14 + 0.45);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 3.5);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.14);
+        osc.stop(now + i * 0.14 + 3.7);
+      });
+    }
+
+    function startAmbientFallback() {
+      usingCustomSong = false;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      clearInterval(musicTimer);
+      playSoftChord();
+      musicTimer = setInterval(playSoftChord, 3900);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      isPlaying = true;
+      document.getElementById('musicLabel').textContent = 'Musik Nyala';
+      document.getElementById('musicIcon').textContent = '🎶';
+
+      customAudio.play().then(() => {
+        usingCustomSong = true;
+      }).catch(() => {
+        startAmbientFallback();
+      });
+    }
+
+    customAudio.addEventListener('error', () => {
+      if (isPlaying) startAmbientFallback();
+    });
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        startMusic();
+      } else {
+        isPlaying = false;
+        usingCustomSong = false;
+        customAudio.pause();
+        clearInterval(musicTimer);
+        document.getElementById('musicLabel').textContent = 'Putar Lagu';
+        document.getElementById('musicIcon').textContent = '🎵';
+      }
+    }
+
+    // === NAVIGASI HALAMAN 1 -> 2 -> BUKET 3D ===
+    function checkDate() {
+      startMusic();
+      const val = document.getElementById('datePicker').value;
+      const fb = document.getElementById('dateFeedback');
+      const btn = document.getElementById('toPage2Btn');
+      if (!val) return;
+      if (val === '2026-12-31') {
+        fb.textContent = 'Pilih tahunnya yang spesial ✨🗓️';
+        btn.classList.add('hidden');
+      } else if (val === '2005-12-31') {
+        fb.textContent = 'Nahh, benerr 🎉🤍. boleh lanjut.';
+        btn.classList.remove('hidden');
+      } else {
+        fb.textContent = 'Tanggal hari ni lohh 👀😅';
+        btn.classList.add('hidden');
+      }
+    }
+
+    function goToPage2() {
+      startMusic();
+      document.body.classList.remove('bouquet-open');
+      document.getElementById('page1').classList.remove('active');
+      document.getElementById('page2').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openGiftAndRevealBouquet() {
+      startMusic();
+      const box = document.getElementById('giftBox');
+      const hint = document.getElementById('giftHint');
+      box.classList.add('opened');
+      hint.textContent = 'Membuka hadiah untukmu... 🎁🌷';
+
+      setTimeout(() => {
+        document.getElementById('page2').classList.remove('active');
+        document.getElementById('calmBg').classList.add('fade-out');
+        document.body.classList.add('bouquet-open');
+        const layer = document.getElementById('bouquetLayer');
+        layer.classList.add('active');
+        resize();
+        revealStarted = true;
+        revealProgress = 0;
+        paused = false;
+        pauseBtn.textContent = '⏸ Pause';
+      }, 650);
+    }
+
+    function backToPage2() {
+      document.getElementById('bouquetLayer').classList.remove('active');
+      document.body.classList.remove('bouquet-open');
+      document.getElementById('calmBg').classList.remove('fade-out');
+      document.getElementById('page2').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // === BUKET ASCII 3D ===
+    let revealStarted = false;
+    let revealProgress = 0;
+    const REVEAL_DURATION = 3.6;
+
+    const EMPTY_M = 0, TULIP_M = 1, STEM_M = 2, LEAF_M = 3, BLOSSOM_M = 4, PAPER_M = 5, RIBBON_M = 6;
+    const TOKENS = [
+      [' ', ' ', ' '],
+      ['ily', 'love', 'forever'],
+      ['always', 'stay', 'yours'],
+      ['dear', 'onlyu', 'mine'],
+      ['*o', 'heart', 'missu'],
+      ['mylove', 'wrap', 'ours'],
+      ['bow', 'kiss', 'true'],
+      ['~', 'halo', 'glow']
+    ];
+
+    const THEMES = [
+      {
+        name: 'Navy / Bronze', dot: '#60a5fa', monoMode: false,
+        paperDark: [44, 34, 28], paperLight: [176, 142, 112], paperEdge: [238, 214, 178],
+        ribbonDark: [68, 20, 32], ribbonLight: [188, 72, 96], stem: [46, 86, 72],
+        leafDark: [18, 44, 38], leafLight: [68, 124, 102],
+        sunColor: [238, 242, 252], shadeColor: [110, 126, 158],
+        dustColor: [195, 215, 245], rayColor: [120, 155, 215]
+      },
+      {
+        name: 'Noir / Silver', dot: '#e2e8f0', monoMode: true,
+        paperDark: [26, 28, 34], paperLight: [138, 144, 156], paperEdge: [232, 236, 244],
+        ribbonDark: [34, 36, 42], ribbonLight: [164, 168, 178], stem: [64, 68, 76],
+        leafDark: [20, 22, 26], leafLight: [96, 102, 112],
+        sunColor: [248, 250, 255], shadeColor: [118, 122, 132],
+        dustColor: [220, 226, 238], rayColor: [165, 175, 195]
+      }
+    ];
+
+    const canvas = document.getElementById('sceneCanvas');
+    const ctx = canvas.getContext('2d');
+    const themeBtn = document.getElementById('themeBtn');
+    const themeDot = document.getElementById('themeDot');
+    const themeLabel = document.getElementById('themeLabel');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const hudStats = document.getElementById('hudStats');
+    const hudChars = document.getElementById('hudChars');
+
+    let themeIndex = 0, paused = false, isDragging = false;
+    let dragStartX = 0, dragStartY = 0;
+    let yawOffset = 0, pitchOffset = 0, targetYawOffset = 0, targetPitchOffset = 0;
+    let zoom = 1, targetZoom = 1, lastPinchDist = null;
+
+    const KNOT_Y = -2.30;
+    const KEY_LIGHT = (() => {
+      const v = [-0.62, 0.55, 0.56];
+      const l = Math.hypot(...v);
+      return [v[0] / l, v[1] / l, v[2] / l];
+    })();
+    const TULIP_POS = [
+      [0.05, -1.05], [-1.00, -0.85], [0.98, -0.72], [-1.60, -0.15],
+      [1.55, -0.15], [-0.52, -0.20], [0.55, -0.15], [-1.12, 0.62],
+      [1.08, 0.66], [0.08, 0.62], [-0.45, 1.25], [0.62, 1.30]
+    ];
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function smoothstep(lo, hi, x) { const t = clamp((x - lo) / (hi - lo), 0, 1); return t * t * (3 - 2 * t); }
+    function mixRGB(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+    function normalize3(x, y, z) { const l = Math.hypot(x, y, z) || 1e-9; return [x / l, y / l, z / l]; }
+    function cross3(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    function bezier3(p0, p1, p2, p3, t) {
+      const u = 1 - t, tt = t * t, uu = u * u;
+      return [
+        uu * u * p0[0] + 3 * uu * t * p1[0] + 3 * u * tt * p2[0] + tt * t * p3[0],
+        uu * u * p0[1] + 3 * uu * t * p1[1] + 3 * u * tt * p2[1] + tt * t * p3[1],
+        uu * u * p0[2] + 3 * uu * t * p1[2] + 3 * u * tt * p2[2] + tt * t * p3[2]
+      ];
+    }
+    function domeHeight(x, z) { return 1.55 - 0.24 * x * x - 0.62 * z; }
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    class BouquetModel {
+      constructor() {
+        this.rng = mulberry32(7);
+        this.points = [];
+        this._buildPaper(); this._buildRibbon(); this._buildLeaves(); this._buildTulips(); this._buildSprays();
+      }
+      addPoint(ox, oy, oz, nx, ny, nz, m, tone, extra = null) {
+        const [nnx, nny, nnz] = normalize3(nx, ny, nz);
+        this.points.push({ ox, oy, oz, nx: nnx, ny: nny, nz: nnz, m, tone, extra });
+      }
+      _buildPaper() {
+        for (let layer = 0; layer < 2; layer++) {
+          const corners = layer === 0 ? 5 : 7, turn = layer === 0 ? 0.5 : 0.1;
+          for (let i = 0; i < 120; i++) {
+            const a = -Math.PI + (i / 120) * Math.PI * 2, side = Math.abs(a) / Math.PI;
+            const wedge = Math.abs((((a / (Math.PI * 2)) * corners + turn) % 1 + 1) % 1 * 2 - 1);
+            const limit = 0.35 + 0.50 * smoothstep(0.0, 0.55, side) + 0.10 * smoothstep(0.5, 1.0, side);
+            for (let j = 0; j < 28; j++) {
+              const s = j / 27, q = s * (limit + 0.12 * wedge * smoothstep(0.05, 0.3, side) - 0.05 * layer);
+              const fold = Math.sin(a * 9 + 1.4 * layer) + 0.5 * Math.sin(a * 16 + 2.0);
+              const lip = smoothstep(0.80, 1.0, s) * (1.0 - smoothstep(0.35, 0.75, side));
+              const r = 0.30 + 2.35 * Math.pow(q, 0.80) + 0.10 * layer * smoothstep(0.1, 0.5, q) + 0.14 * lip + 0.055 * fold * smoothstep(0.0, 0.2, q) * (1 - 0.6 * q);
+              const y = KNOT_Y + 5.0 * q - 0.16 * lip * lip;
+              const tone = clamp(0.66 + 0.16 * fold * (1 - 0.6 * q) + 0.10 * s - 0.35 * Math.exp(-Math.pow(q / 0.07, 2)), 0, 1);
+              this.addPoint(r * Math.sin(a), y, r * Math.cos(a), Math.sin(a), 0.2, Math.cos(a), PAPER_M, tone, { edge: smoothstep(0.975, 0.99, s) > 0.5 });
+            }
+          }
+        }
+        for (let i = 0; i < 88; i++) {
+          const a = (i / 88) * Math.PI * 2;
+          if (Math.cos(a) <= -0.55) continue;
+          const fold = Math.sin(a * 7) + 0.5 * Math.sin(a * 12 + 1.0);
+          for (let j = 0; j < 28; j++) {
+            const s = j / 27;
+            const r = (0.30 + 0.70 * Math.sin((Math.PI / 2) * Math.pow(s, 0.8))) * (1 + 0.10 * fold * (1 - 0.4 * s));
+            this.addPoint(r * Math.sin(a), KNOT_Y - 1.72 * s + 0.05 * fold * s, r * Math.cos(a), Math.sin(a), -0.2, Math.cos(a), PAPER_M, clamp(0.55 + 0.26 * fold + 0.15 * s, 0, 1));
+          }
+        }
+      }
+      _buildRibbon() {
+        for (let i = 0; i < 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          for (let j = 0; j < 8; j++) {
+            const h = -1 + (j / 7) * 2;
+            this.addPoint(0.42 * Math.sin(a), KNOT_Y + 0.13 * h, 0.42 * Math.cos(a), Math.sin(a), 0, Math.cos(a), RIBBON_M, 0.58 + 0.30 * Math.cos(h * 6));
+          }
+        }
+        const fz = 0.46;
+        [-1, 1].forEach((sign) => {
+          const loopPts = [[0, 0, 0], [sign * 1.25, 0.92, 0.20], [sign * 1.75, -0.68, 0.34], [0, 0, 0.10]];
+          const tailPts = [[0, 0, 0.05], [sign * 0.35, -0.50, 0.42], [sign * 0.50, -1.15, 0.72], [sign * 1.02, -2.02, 0.78]];
+          [loopPts, tailPts].forEach((pts, idx) => {
+            const n = idx === 0 ? 84 : 68, wMax = idx === 0 ? 0.13 : 0.14;
+            for (let i = 0; i < n; i++) {
+              const t = i / (n - 1), p = bezier3(pts[0], pts[1], pts[2], pts[3], t), w = wMax * (0.35 + 0.65 * smoothstep(0, 0.2, t));
+              for (let k = -4; k <= 4; k++) {
+                const v = k / 4;
+                this.addPoint(p[0] + v * w * 0.35, KNOT_Y + 0.02 + p[1] + v * w * 0.85, fz + p[2] + v * w * 0.25, 0, 0.3, 1, RIBBON_M, clamp(0.55 + 0.35 * Math.sin(9 * t + sign) + 0.25 * Math.abs(v), 0, 1));
+              }
+            }
+          });
+        });
+      }
+      _buildStem(endX, endY, endZ, mat, stepCount = 16) {
+        const ex = endX, ey = endY - KNOT_Y, ez = endZ, path = [];
+        for (let i = 0; i <= stepCount; i++) {
+          const t = i / stepCount;
+          const p = bezier3([0, 0, 0], [ex * 0.15, ey * 0.35, ez * 0.15], [ex * 0.75, ey * 0.68, ez * 0.75], [ex, ey, ez], t);
+          const worldP = [p[0], KNOT_Y + p[1], p[2]];
+          path.push(worldP);
+          this.addPoint(worldP[0], worldP[1], worldP[2], 0.2, 0.2, 0.9, mat, 0.4 + 0.4 * t, { bend: Math.pow(clamp(worldP[1] / 4.0, 0, 1.3), 2) });
+        }
+        return path;
+      }
+      _buildLeaves() {
+        const rng = this.rng;
+        for (let k = 0; k < 24; k++) {
+          const az = Math.PI * 2 * k * 0.618, reach = 0.72 + rng() * 1.02, x = reach * Math.sin(az), z = reach * Math.cos(az) * 0.8;
+          const endY = domeHeight(x, z) - rng() * 0.55;
+          const out = normalize3(x, 0, z), side = normalize3(...cross3([0, 1, 0], out)), leafW = 0.17 + rng() * 0.08;
+          for (let i = 0; i < 42; i++) {
+            const t = i / 41;
+            const c = bezier3([0, 0, 0], [x * 0.2, (endY - KNOT_Y) * 0.35, z * 0.2], [x * 0.6, (endY - KNOT_Y) * 0.75, z * 0.6], [x, endY - KNOT_Y, z], t);
+            const w = leafW * Math.pow(Math.sin(Math.PI * Math.pow(clamp(t, 0, 1), 1.5)), 0.8);
+            for (let j = -4; j <= 4; j++) {
+              const v = j / 4, py = KNOT_Y + c[1] + side[1] * w * v + out[1] * 0.08 * v * v;
+              this.addPoint(c[0] + side[0] * w * v + out[0] * 0.08 * v * v, py, c[2] + side[2] * w * v + out[2] * 0.08 * v * v, out[0], 0.3, out[2], LEAF_M, clamp(0.22 + 0.62 * t - 0.25 * Math.exp(-Math.pow(v / 0.25, 2)), 0, 1), { bend: Math.pow(clamp(py / 4.0, 0, 1.3), 2) });
+            }
+          }
+        }
+      }
+      _buildTulips() {
+        const rng = this.rng;
+        TULIP_POS.forEach(([bx, bz], tIdx) => {
+          const path = this._buildStem(bx, domeHeight(bx, bz), bz, STEM_M, 14);
+          const top = path[path.length - 1], prev = path[path.length - 4];
+          const dir = normalize3(top[0] - prev[0] + (rng() - 0.5) * 0.32, top[1] - prev[1], top[2] - prev[2] + 0.14 + (rng() - 0.5) * 0.32);
+          const ref = Math.abs(dir[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0];
+          const side = normalize3(...cross3(ref, dir)), other = cross3(side, dir), spin = rng() * Math.PI * 2, cs = Math.cos(spin), sn = Math.sin(spin);
+          const f0 = [cs * side[0] + sn * other[0], cs * side[1] + sn * other[1], cs * side[2] + sn * other[2]], f1 = dir;
+          const f2 = [cs * other[0] - sn * side[0], cs * other[1] - sn * side[1], cs * other[2] - sn * side[2]];
+          const size = 0.88 + rng() * 0.22, tulipH = 1.24, tulipW = 1.15, monoMix = [0.0, 0.2, 0.65, 1.0][tIdx % 4];
+          for (let p = 0; p < 6; p++) {
+            const outer = p % 2 === 0, turn = (rng() - 0.5) * 0.18, wave = rng() * Math.PI * 2;
+            for (let si = 0; si < 30; si++) {
+              const s = si / 29, outline = Math.pow(Math.sin(Math.PI * (0.15 + 0.62 * s)), 0.65) * Math.pow(1 - Math.pow(s, 6), 0.55);
+              const rBase = (0.04 + 1.08 * Math.sin(Math.PI * Math.pow(s, 0.68)) * 0.36) * tulipW;
+              for (let ui = 0; ui < 18; ui++) {
+                const u = -1 + (ui / 17) * 2, angle = (Math.PI * 2 * p) / 6 + turn + (Math.PI * 60 / 180) * outline * u;
+                const r = rBase * ((outer ? 1.07 : 0.91) + 0.05 * u - 0.06 * u * u) + 0.015 * Math.cos(u * 10) * Math.sin(Math.PI * s);
+                const h = tulipH * s * (outer ? 1.0 : 1.04), lx = r * Math.cos(angle) * size, ly = h * size, lz = r * Math.sin(angle) * size;
+                const wx = top[0] + lx * f0[0] + ly * f1[0] + lz * f2[0], wy = top[1] + lx * f0[1] + ly * f1[1] + lz * f2[1], wz = top[2] + lx * f0[2] + ly * f1[2] + lz * f2[2];
+                this.addPoint(wx, wy, wz, Math.cos(angle) * f0[0] + 0.25 * f1[0] + Math.sin(angle) * f2[0], Math.cos(angle) * f0[1] + 0.25 * f1[1] + Math.sin(angle) * f2[1], Math.cos(angle) * f0[2] + 0.25 * f1[2] + Math.sin(angle) * f2[2], TULIP_M, s, {
+                  u, s, outer, monoMix, wave, baseX: top[0], baseY: top[1], baseZ: top[2],
+                  relX: wx - top[0], relY: wy - top[1], relZ: wz - top[2], bend: Math.pow(clamp(top[1] / 4.0, 0, 1.3), 2)
+                });
+              }
+            }
+          }
+        });
+      }
+      _buildSprays() {
+        const rng = this.rng;
+        for (let k = 0; k < 34; k++) {
+          const az = Math.PI * 2 * k * 0.618, reach = 1.82 * Math.sqrt((k + 0.5) / 34);
+          let x = reach * Math.sin(az);
+          const z = reach * Math.cos(az) * (Math.cos(az) > 0 ? 0.55 : 0.85);
+          if (z > 0) x *= 0.82;
+          const endY = domeHeight(x, z) + (z < -0.3 ? 0.72 + 0.35 * rng() : 0.38 + 0.32 * rng()), tintPick = rng();
+          for (let j = 0; j < 4; j++) {
+            const oy = endY + (rng() - 0.5) * 0.45;
+            this.addPoint(x + (rng() - 0.5) * 0.55, oy, z + (rng() - 0.5) * 0.55, 0, 0.5, 0.85, BLOSSOM_M, tintPick, { bend: Math.pow(clamp(oy / 4.0, 0, 1.3), 2) });
+          }
+        }
+      }
+    }
+
+    const FALLING_PETALS = [], prng = mulberry32(303);
+    for (let i = 0; i < 34; i++) FALLING_PETALS.push({ homeX: (i % 2 === 0 ? 1 : -1) * (0.25 + Math.pow(prng(), 0.7) * 2.85), level: prng(), depth: i % 3 === 0 ? 2.4 : -2.6, speed: 0.04 + prng() * 0.045, angle: prng() * Math.PI * 2, spinSpeed: (prng() - 0.5) * 2.2, size: 0.85 + prng() * 0.65, monoMix: i % 3 === 0 ? 1.0 : 0.15 });
+    const DUST = [], drng = mulberry32(909), DUST_CHARS = ['.', '+', '*'];
+    for (let i = 0; i < 72; i++) DUST.push({ x: drng(), y: drng(), phase: drng() * Math.PI * 2, speed: 0.012 + drng() * 0.022, char: DUST_CHARS[Math.floor(drng() * 3)], size: 11 + Math.floor(drng() * 14) });
+
+    const bouquet = new BouquetModel();
+    let dpr = 1, width = 0, height = 0, cellW = 7, cellH = 9, cols = 0, rows = 0;
+    let zBuffer = new Float32Array(0), colorR = new Float32Array(0), colorG = new Float32Array(0), colorB = new Float32Array(0), matBuf = new Int8Array(0), lumBuf = new Float32Array(0);
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth || 1; height = window.innerHeight || 1;
+      canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const minDim = Math.min(width, height);
+      cellH = clamp(Math.round(minDim / 155), 4, 6);
+      cellW = Math.max(3, Math.round(cellH * 0.68));
+      cols = Math.ceil(width / cellW); rows = Math.ceil(height / cellH);
+      const total = cols * rows;
+      zBuffer = new Float32Array(total); colorR = new Float32Array(total); colorG = new Float32Array(total); colorB = new Float32Array(total); matBuf = new Int8Array(total); lumBuf = new Float32Array(total);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function drawBackground(theme, t) {
+      ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, width, height);
+      const [rr, rg, rb] = theme.rayColor;
+      const halo = ctx.createRadialGradient(width * 0.5, height * 0.44, 0, width * 0.5, height * 0.44, Math.max(width, height) * 0.55);
+      halo.addColorStop(0, `rgba(${rr}, ${rg}, ${rb}, 0.14)`); halo.addColorStop(0.55, `rgba(${rr}, ${rg}, ${rb}, 0.04)`); halo.addColorStop(1, 'rgba(5, 5, 5, 0)');
+      ctx.fillStyle = halo; ctx.fillRect(0, 0, width, height);
+      ctx.save();
+      const rayOriginX = -width * 0.12, rayOriginY = -height * 0.15, rayLen = Math.hypot(width, height) * 1.35;
+      for (let i = 0; i < 5; i++) {
+        const baseAngle = 0.52 + i * 0.14 + Math.sin(t * 0.25 + i * 1.3) * 0.025, spread = 0.045 + (i % 2) * 0.025;
+        ctx.beginPath(); ctx.moveTo(rayOriginX, rayOriginY);
+        ctx.lineTo(rayOriginX + Math.cos(baseAngle - spread) * rayLen, rayOriginY + Math.sin(baseAngle - spread) * rayLen);
+        ctx.lineTo(rayOriginX + Math.cos(baseAngle + spread) * rayLen, rayOriginY + Math.sin(baseAngle + spread) * rayLen);
+        ctx.closePath();
+        const g = ctx.createLinearGradient(0, 0, width * 0.85, height * 0.85), alpha = 0.045 + 0.02 * Math.sin(t * 0.4 + i);
+        g.addColorStop(0, `rgba(${rr}, ${rg}, ${rb}, ${alpha * 1.8})`); g.addColorStop(0.55, `rgba(${rr}, ${rg}, ${rb}, ${alpha * 0.6})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function computePointColor(pt, theme) {
+      if (pt.m === PAPER_M) { let c = mixRGB(theme.paperDark, theme.paperLight, pt.tone); if (pt.extra && pt.extra.edge) c = mixRGB(c, theme.paperEdge || theme.sunColor, 0.62); return c; }
+      if (pt.m === RIBBON_M) return mixRGB(theme.ribbonDark, theme.ribbonLight, pt.tone);
+      if (pt.m === STEM_M) return theme.stem;
+      if (pt.m === LEAF_M) return mixRGB(theme.leafDark, theme.leafLight, pt.tone);
+      if (pt.m === BLOSSOM_M) {
+        const pick = pt.tone;
+        if (theme.monoMode) return pick > 0.5 ? [240, 238, 232] : (pick > 0.25 ? [168, 164, 158] : [76, 72, 70]);
+        return pick > 0.55 ? [242, 240, 236] : (pick > 0.30 ? [182, 198, 224] : [132, 152, 186]);
+      }
+      if (pt.m === TULIP_M) {
+        const { u, s, outer, monoMix, wave } = pt.extra, mMix = theme.monoMode ? 1.0 : monoMix;
+        const cDeep = mixRGB([10, 20, 44], [12, 12, 14], mMix), cMid = mixRGB([42, 78, 138], [124, 128, 136], mMix), cPale = mixRGB([238, 246, 255], [248, 248, 252], mMix);
+        const border = 0.70 + 0.07 * Math.sin(17 * s + wave) - 0.30 * smoothstep(0.55, 1.0, s);
+        const flame = smoothstep(border + 0.20, border - 0.22, Math.abs(u)), gradT = clamp(0.15 + 0.85 * smoothstep(0.08, 0.96, s), 0, 1);
+        let col = mixRGB(cDeep, cMid, flame * (0.4 + 0.6 * gradT));
+        col = mixRGB(col, cPale, smoothstep(0.48, 0.98, s) * (0.45 + 0.55 * (1 - 0.45 * flame)));
+        const heart = Math.exp(-Math.pow(u / Math.max(0.18, 0.48 - 0.22 * s), 2)) * smoothstep(0.98, 0.40, s);
+        col = mixRGB(col, cDeep, clamp(0.65 * heart, 0, 1));
+        const vein = Math.pow(0.5 + 0.5 * Math.cos(u * 14 * (1 - 0.2 * s) + 0.5 * Math.sin(5 * s + wave)), 3);
+        col = mixRGB(col, cDeep, 0.26 * vein * flame);
+        col = mixRGB(col, cPale, 0.35 * Math.exp(-Math.pow(u / 0.08, 2)) * smoothstep(0.95, 0.5, s) * smoothstep(0.1, 0.3, s));
+        if (!outer) { const innerShade = 0.92 - 0.32 * smoothstep(0.35, 0.95, Math.abs(u)) * smoothstep(0.98, 0.70, s); col = [col[0] * innerShade, col[1] * innerShade, col[2] * innerShade]; }
+        return col;
+      }
+      return [200, 210, 230];
+    }
+
+    function renderFrame(t) {
+      const theme = THEMES[themeIndex];
+      drawBackground(theme, t);
+      zBuffer.fill(999); matBuf.fill(EMPTY_M); lumBuf.fill(0);
+      yawOffset += (targetYawOffset - yawOffset) * 0.08; pitchOffset += (targetPitchOffset - pitchOffset) * 0.08; zoom += (targetZoom - zoom) * 0.10;
+
+      const baseYaw = (-22.77 * Math.PI) / 180 + Math.sin(t * 0.85) * 0.065 + yawOffset;
+      const basePitch = (20.0 * Math.PI) / 180 + pitchOffset;
+      const cy = Math.cos(baseYaw), sy = Math.sin(baseYaw), cp = Math.cos(basePitch), sp = Math.sin(basePitch);
+      const bloomFactor = 0.80 + 0.14 * (0.5 + 0.5 * Math.sin(t * 1.35));
+      const swayX = Math.sin(t * 1.1) * 0.08, swayZ = Math.cos(t * 0.9) * 0.05;
+      const camDist = 16.5, fitScale = Math.min(width / 5.75, height / 9.2) * zoom, focal = fitScale * camDist;
+      const cx = width * 0.5, cyScreen = height * 0.54, centerH = -0.35;
+
+      const rEase = 1 - Math.pow(1 - clamp(revealProgress, 0, 1), 3.4);
+      const liftOffsetY = (1 - rEase) * -6.4, scatterFactor = Math.pow(1 - rEase, 1.35), revealAlpha = smoothstep(0.0, 0.55, revealProgress);
+
+      const pts = bouquet.points;
+      for (let i = 0; i < pts.length; i++) {
+        const pt = pts[i]; let x = pt.ox, y = pt.oy, z = pt.oz;
+        if (pt.m === TULIP_M) { const flare = 1 + (bloomFactor - 0.85) * 0.45 * pt.extra.s; x = pt.extra.baseX + pt.extra.relX * flare; y = pt.extra.baseY + pt.extra.relY * (1 - (bloomFactor - 0.85) * 0.06); z = pt.extra.baseZ + pt.extra.relZ * flare; }
+        if (pt.extra && pt.extra.bend) { x += swayX * pt.extra.bend; z += swayZ * pt.extra.bend; }
+        if (scatterFactor > 0.001) {
+          const rnd1 = (Math.sin(i * 12.9898) * 43758.5453) % 1, rnd2 = (Math.sin(i * 78.233) * 24634.6345) % 1, rnd3 = (Math.sin(i * 39.425 + 1.7) * 19283.123) % 1;
+          const spread = scatterFactor * 2.8;
+          x += (rnd1 - 0.5) * spread * 1.65; y += liftOffsetY - (Math.abs(rnd2) * 3.8 + Math.abs(rnd3) * 1.2) * scatterFactor; z += (rnd3 - 0.5) * spread * 1.35;
+        }
+        const rx = x * cy + z * sy, rz0 = -x * sy + z * cy, ry = y * cp - rz0 * sp, rz = y * sp + rz0 * cp;
+        const depth = camDist - rz; if (depth <= 1.0) continue;
+        const scale = focal / depth, sx = cx + scale * rx, syScreen = cyScreen - scale * (ry - centerH);
+        const col = Math.floor(sx / cellW), row = Math.floor(syScreen / cellH);
+        if (col < 0 || col >= cols || row < 0 || row >= rows) continue;
+        const idx = row * cols + col; if (depth >= zBuffer[idx]) continue; zBuffer[idx] = depth;
+
+        let nrx = pt.nx * cy + pt.nz * sy, nrz0 = -pt.nx * sy + pt.nz * cy, nry = pt.ny * cp - nrz0 * sp, nrz = pt.ny * sp + nrz0 * cp;
+        if (nrz < 0) { nrx = -nrx; nry = -nry; nrz = -nrz; }
+        const diff = Math.max(0, (nrx * KEY_LIGHT[0] + nry * KEY_LIGHT[1] + nrz * KEY_LIGHT[2] + 0.30) / 1.30);
+        const ambient = pt.m === TULIP_M ? 0.50 : (pt.m === BLOSSOM_M ? 0.65 : (pt.m === PAPER_M ? 0.42 : 0.38));
+        const sunStripe = smoothstep(-0.35, 0.35, Math.sin((rx * 0.8 + ry * 0.6 - rz * 0.25 - 0.8) * 1.5 + 0.85) + 0.4);
+        const light = (ambient + (1.16 - ambient) * diff) * (1 - 0.28 * (1 - sunStripe));
+        const baseCol = computePointColor(pt, theme), tint = mixRGB(theme.shadeColor, theme.sunColor, sunStripe);
+        const r = clamp((baseCol[0] * light * tint[0] / 255) * 1.48, 0, 255), g = clamp((baseCol[1] * light * tint[1] / 255) * 1.48, 0, 255), b = clamp((baseCol[2] * light * tint[2] / 255) * 1.48, 0, 255);
+        colorR[idx] = r; colorG[idx] = g; colorB[idx] = b; matBuf[idx] = pt.m; lumBuf[idx] = r * 0.30 + g * 0.59 + b * 0.11;
+      }
+
+      const fontSize = Math.max(3, Math.round(cellH * (0.95 + (zoom - 1) * 0.15)));
+      ctx.font = `700 ${fontSize}px "JetBrains Mono", Consolas, monospace`; ctx.textBaseline = 'middle';
+      let charCount = 0;
+      ctx.save(); ctx.globalAlpha = clamp(0.15 + 0.85 * revealAlpha, 0, 1);
+      for (let r = 0; r < rows; r++) {
+        const yPos = r * cellH + cellH * 0.5, rowOff = r * cols;
+        for (let c = 0; c < cols; c++) {
+          const idx = rowOff + c, m = matBuf[idx]; if (m === EMPTY_M) continue;
+          const lum = lumBuf[idx]; if (lum < 7) continue;
+          const tokenStr = TOKENS[m][(lum > 54 ? 1 : 0) + (lum > 122 ? 1 : 0)];
+          const ch = tokenStr[(c + 5 * r) % tokenStr.length]; if (ch === ' ') continue;
+          ctx.fillStyle = `rgb(${colorR[idx] | 0},${colorG[idx] | 0},${colorB[idx] | 0})`;
+          ctx.fillText(ch, c * cellW, yPos); charCount++;
+        }
+      }
+      ctx.restore();
+
+      const loveWords = ['ily', 'love', 'yours', 'missu', 'dear', 'always'];
+      for (let i = 0; i < FALLING_PETALS.length; i++) {
+        const fp = FALLING_PETALS[i], lv = (fp.level + t * fp.speed) % 1.0, px = fp.homeX + Math.sin(t * 1.1 + i) * 0.35, py = 5.4 - 10.8 * lv;
+        const scale = focal / (camDist - fp.depth), sx = cx + scale * px, sy = cyScreen - scale * (py - centerH);
+        if (sx < -20 || sx > width + 20 || sy < -20 || sy > height + 20) continue;
+        const fade = smoothstep(0.0, 0.08, lv) * smoothstep(1.0, 0.90, lv), pCol = mixRGB([96, 138, 206], [238, 232, 226], theme.monoMode ? 1.0 : fp.monoMix);
+        ctx.save(); ctx.translate(sx, sy); ctx.rotate(fp.angle + t * fp.spinSpeed);
+        ctx.fillStyle = `rgba(${pCol[0] | 0}, ${pCol[1] | 0}, ${pCol[2] | 0}, ${(0.78 * fade).toFixed(2)})`;
+        ctx.font = `700 ${Math.max(4, Math.round(cellH * 1.15 * fp.size))}px "JetBrains Mono", monospace`;
+        ctx.fillText(loveWords[i % loveWords.length], -cellW * 1.5, 0); ctx.restore();
+      }
+
+      const [dr, dg, db] = theme.dustColor;
+      for (let i = 0; i < DUST.length; i++) {
+        const d = DUST[i], y = ((d.y - t * d.speed) % 1 + 1) % 1, px = d.x * width, py = y * height;
+        const col = Math.floor(px / cellW), row = Math.floor(py / cellH);
+        if (row >= 0 && row < rows && col >= 0 && col < cols && matBuf[row * cols + col] !== EMPTY_M) continue;
+        const twinkle = Math.pow(0.5 + 0.5 * Math.sin(t * 1.4 + d.phase), 2) * Math.sin(Math.PI * y);
+        if (twinkle < 0.05) continue;
+        ctx.fillStyle = `rgba(${dr}, ${dg}, ${db}, ${(twinkle * 0.85).toFixed(2)})`;
+        ctx.font = `700 ${d.size}px "JetBrains Mono", monospace`; ctx.fillText(d.char, px, py);
+      }
+
+      hudStats.innerHTML = `tulips ${TULIP_POS.length} &nbsp;&nbsp; bloom ${Math.round(bloomFactor * 100)}%`;
+      hudChars.textContent = `letters ${charCount.toLocaleString()}`;
+    }
+
+    let animTime = 0, lastTimestamp = 0;
+    function loop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+      lastTimestamp = timestamp;
+      if (!paused && document.getElementById('bouquetLayer').classList.contains('active')) {
+        animTime += dt;
+        if (revealStarted && revealProgress < 1) revealProgress = clamp(revealProgress + dt / REVEAL_DURATION, 0, 1);
+        renderFrame(animTime);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function onPointerDown(e) {
+      if (e.touches && e.touches.length === 2) { isDragging = false; lastPinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); return; }
+      isDragging = true; const pt = e.touches ? e.touches[0] : e; dragStartX = pt.clientX; dragStartY = pt.clientY;
+    }
+    function onPointerMove(e) {
+      if (e.touches && e.touches.length === 2) {
+        const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        if (lastPinchDist !== null) targetZoom = clamp(targetZoom * (dist / lastPinchDist), 0.65, 3.2);
+        lastPinchDist = dist; return;
+      }
+      if (!isDragging) return;
+      const pt = e.touches ? e.touches[0] : e;
+      targetYawOffset += (pt.clientX - dragStartX) * 0.0065;
+      targetPitchOffset = clamp(targetPitchOffset + (pt.clientY - dragStartY) * 0.004, -0.35, 0.35);
+      dragStartX = pt.clientX; dragStartY = pt.clientY;
+    }
+    function onPointerUp() { isDragging = false; lastPinchDist = null; }
+    function onWheel(e) { e.preventDefault(); targetZoom = clamp(targetZoom - e.deltaY * 0.0012, 0.65, 3.2); }
+
+    canvas.addEventListener('mousedown', onPointerDown); window.addEventListener('mousemove', onPointerMove); window.addEventListener('mouseup', onPointerUp);
+    canvas.addEventListener('wheel', onWheel, { passive: false }); canvas.addEventListener('touchstart', onPointerDown, { passive: true }); window.addEventListener('touchmove', onPointerMove, { passive: true }); window.addEventListener('touchend', onPointerUp);
+
+    themeBtn.addEventListener('click', () => {
+      themeIndex = (themeIndex + 1) % THEMES.length;
+      const th = THEMES[themeIndex];
+      themeLabel.textContent = th.name; themeDot.style.backgroundColor = th.dot; themeDot.style.boxShadow = `0 0 8px ${th.dot}`;
+    });
+    pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.textContent = paused ? '▶ Play' : '⏸ Pause'; });
+    document.getElementById('replayBtn').addEventListener('click', () => { revealStarted = true; revealProgress = 0; paused = false; pauseBtn.textContent = '⏸ Pause'; });
+
+    window.onload = () => requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
